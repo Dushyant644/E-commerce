@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", sans-serif;
+  
+  --color-luxury-bg: #0b101e;
+  --color-luxury-card: rgba(30, 41, 59, 0.4);
+  --color-luxury-card-hover: rgba(30, 41, 59, 0.7);
+  --color-luxury-border: rgba(255, 255, 255, 0.08);
+  
+  --color-accent-cyan: #22d3ee;
+  --color-accent-blue: #3b82f6;
+  --color-accent-purple: #a855f7;
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-bg text-white antialiased selection:bg-accent-cyan selection:text-black;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.1) 0, transparent 50%);
+    background-color: var(--color-luxury-bg);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-luxury-card backdrop-blur-md border border-luxury-border shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+  
+  .glass-hover {
+    @apply hover:bg-luxury-card-hover transition-colors duration-300;
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-cyan via-accent-blue to-accent-purple;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
